@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  demo:
+    name: Run the checker on the sample configs
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: before.json should need attention (exit code 1)
+        run: |
+          set +e
+          python mcp_pin_check.py examples/before.json | tee before.txt
+          code=${PIPESTATUS[0]}
+          echo "exit code $code"
+          test "$code" -eq 1
+      - name: after.json should be clean (exit code 0)
+        run: python mcp_pin_check.py examples/after.json | tee after.txt
+      - name: Write the output to the run summary
+        run: |
+          {
+            echo '### examples/before.json'
+            echo '```'
+            cat before.txt
+            echo '```'
+            echo '### examples/after.json'
+            echo '```'
+            cat after.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "git": {"command": "uvx", "args": ["mcp-server-git==2026.12.18", "--repository", "/Users/me/code/blog"]},
+    "fetch": {"command": "uvx", "args": ["mcp-server-fetch==2026.12.5"]},
+    "files": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.2", "/Users/me/notes"]},
+    "memory": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory@2.2.3"]}
+  }
+}
