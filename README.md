@@ -49,7 +49,7 @@ Keep your config somewhere else? Pass the path as an argument and it gets checke
 
 ## How to run it
 
-You need Python 3.9 or newer (CI tests 3.9, 3.11 and 3.13).
+You need Python 3.10 or newer (CI tests 3.10, 3.12 and 3.13).
 
 ```bash
 git clone https://github.com/Praj-17/mcp-server-pin-check.git
