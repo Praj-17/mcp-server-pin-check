@@ -8,7 +8,7 @@ On 5 December 2026 the MCP reference servers shipped release v2.7.0 with fixes f
 
 It uses only the Python standard library. No API key, nothing to install.
 
-**Blog post:** [How to Check Your MCP Servers for the mcp-server-git Flaws with a 100-Line Python Script](https://medium.com/p/ecc5012c422e) (Medium draft, pending Towards AI review)
+**Blog post:** [How to Check Your MCP Servers for the mcp-server-git Flaws with a 100-Line Python Script](https://pub.towardsai.net/how-to-check-your-mcp-servers-for-the-mcp-server-git-flaws-with-a-100-line-python-script-ecc5012c422e)
 
 ## What it checks
 
